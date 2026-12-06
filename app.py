@@ -11,8 +11,14 @@ st.set_page_config(page_title="BTC 15m Paper Bot", page_icon="₿", layout="cent
 st.title("₿ Kalshi BTC 15-minute paper bot")
 st.caption("Read-only market data · Paper trading only · No order placement")
 
+@st.cache_data(ttl=15, show_spinner=False)
 def get_json(url, params=None):
-    r = requests.get(url, params=params, timeout=12, headers={"User-Agent":"BTC-Paper-Research/1.0"})
+    r = requests.get(
+        url,
+        params=params,
+        timeout=20,
+        headers={"User-Agent": "BTC-Paper-Research/1.0"}
+    )
     r.raise_for_status()
     return r.json()
 
