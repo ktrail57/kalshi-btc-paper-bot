@@ -322,6 +322,16 @@ else:
                 market_rows.append((symbol, None))
 
     st.subheader("Live directional scan")
+    
+    for symbol, signal, candles in signal_rows:
+        results = backtest_signals(candles)
+        accuracy = results["accuracy"]
+        if accuracy is not None:
+            st.write(f"{symbol} accuracy: {accuracy:.1f}%")
+            st.caption(f"Correct: {results['wins']} | Incorrect: {results['losses']}")
+        else:
+            st.caption(f"{symbol}: Not enough test data")
+
     columns = st.columns(min(3, len(selected_assets)))
     for index, (symbol, signal, candles) in enumerate(signal_rows):
         with columns[index % len(columns)]:
