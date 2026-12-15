@@ -233,6 +233,46 @@ def calculate_signal(candles):
     }
 
 
+def backtest_signals(candles):
+    completed = [
+        c for c in candles
+        if c["time"] + 60 <= time.time()
+    ]
+
+    wins = 0
+    losses = 0
+
+    for i in range(15, len(completed) - 15, 15):
+        signal = calculate_signal(completed[:i + 1])
+
+        if not signal or signal["direction"] == "Neutral":
+            continue
+
+        start = completed[i]["close"]
+        end = completed[i + 15]["close"]
+
+        if end == start:
+            continue
+
+        correct = (
+            (signal["direction"] == "Bullish" and end > start)
+            or
+            (signal["direction"] == "Bearish" and end < start)
+        )
+
+        if correct:
+            wins += 1
+        else:
+            losses += 1
+
+    total = wins + losses
+
+    return {
+        "wins": wins,
+        "losses": losses,
+        "accuracy": wins / total * 100 if total else None
+    }
+
 def fmt_pct(value):
     return f"{value:+.3f}%" if value is not None else "—"
 
