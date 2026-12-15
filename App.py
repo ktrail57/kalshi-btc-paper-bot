@@ -91,7 +91,7 @@ def fetch_orderbook(ticker):
 def fetch_candles(product):
     # Coinbase Exchange public endpoint: 1-minute OHLCV candles.
     end = datetime.now(timezone.utc)
-    start = end - timedelta(minutes=35)
+    start = end - timedelta(minutes=300)
     data = get_json(
         f"{COINBASE_EXCHANGE}/products/{product}/candles",
         {
